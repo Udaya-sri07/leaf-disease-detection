@@ -1,0 +1,8 @@
+torch==1.7.0
+torchvision==0.25.0
+numpy
+pandas
+albumentations
+scikit-learn
+Pillow
+flask

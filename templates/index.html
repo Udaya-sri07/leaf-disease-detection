@@ -1,0 +1,197 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pumpkin Leaf Disease Detection</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background:#0f766e;
+}
+</style>
+
+</head>
+
+<body class="text-white min-h-screen">
+
+<div class="max-w-4xl mx-auto p-6">
+
+    <!-- Header -->
+
+    <div class="text-center mb-8">
+
+        <h1 class="text-4xl font-bold">
+            Leaf Disease Detection
+        </h1>
+
+        <p class="text-slate-200 mt-3">
+            Upload a leaf image, select a model and get disease prediction with treatment recommendations.
+        </p>
+
+    </div>
+
+    <!-- Upload Card -->
+
+    <div class="bg-slate-900 rounded-2xl p-8 shadow-xl">
+
+        <h2 class="text-xl font-semibold mb-6">
+            Analyse New Leaf
+        </h2>
+
+        <form
+            action="/predict"
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-6"
+        >
+
+            <!-- Model -->
+
+            <div>
+
+                <label class="block mb-2 text-sm">
+                    Select Model
+                </label>
+
+                <select
+                    name="model_name"
+                    required
+                    class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700"
+                >
+                    {% for m in models %}
+                    <option value="{{m}}">
+                        {{m|capitalize}}
+                    </option>
+                    {% endfor %}
+                </select>
+
+            </div>
+
+            <!-- Upload -->
+
+            <div>
+
+                <label class="block mb-2 text-sm">
+                    Upload Leaf Image
+                </label>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    required
+                    class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700"
+                >
+
+            </div>
+
+            <!-- Button -->
+
+            <button
+                type="submit" onclick="this.innerHTML='Analyzing...';"
+                class="bg-emerald-500 text-black font-bold px-6 py-3 rounded-xl hover:bg-emerald-400"
+            >
+                Analyze Leaf
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if prediction %}
+
+    <!-- Uploaded Image -->
+
+    <div class="bg-slate-900 rounded-2xl p-8 shadow-xl mt-6">
+
+        <h2 class="text-2xl font-semibold mb-4">
+            Uploaded Image
+        </h2>
+
+        <div class="flex justify-center">
+    <img
+        src="data:image/jpeg;base64,{{ image_data }}"
+        alt="Leaf"
+        class="w-full max-w-md rounded-xl border border-slate-700"
+    />
+</div>
+
+    </div>
+
+    <!-- Prediction -->
+
+    <div class="bg-slate-900 rounded-2xl p-8 shadow-xl mt-6">
+
+        <h2 class="text-2xl font-semibold mb-4">
+            Prediction Result
+        </h2>
+
+        <p class="text-3xl font-bold text-emerald-400">
+            {{ prediction }}
+        </p>
+
+        <p class="mt-4 text-xl font-semibold text-emerald-300">
+    Confidence: {{ (score*100)|round(2) }}%
+</p>
+
+        <!-- Progress Bar -->
+
+        <div class="w-full bg-slate-700 rounded-full h-4 mt-4">
+
+            <div
+                class="bg-emerald-500 h-4 rounded-full"
+                style="width: {{score*100}}%;"
+            ></div>
+
+        </div>
+
+    </div>
+
+    <!-- Disease Details -->
+
+    <div class="bg-slate-900 rounded-2xl p-8 shadow-xl mt-6">
+
+        <h2 class="text-2xl font-semibold mb-4">
+            Disease Details
+        </h2>
+
+        <p class="text-slate-300">
+            {{ disease_info.symptoms }}
+        </p>
+
+    </div>
+
+    <!-- Treatment -->
+
+    <div class="bg-slate-900 rounded-2xl p-8 shadow-xl mt-6">
+
+        <h2 class="text-2xl font-semibold mb-4">
+            Recommended Treatment
+        </h2>
+
+        <p class="text-emerald-300 text-lg">
+            {{ disease_info.fertilizer }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Footer -->
+
+    <div class="text-center mt-10 text-sm text-slate-400">
+
+        Powered by PyTorch Deep Learning Models
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
